@@ -1,0 +1,52 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: CH05PE04 Test 1
+      id: ch05pe04-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH05PE04 Test 1
+        setup-command: g++ CH05PE04.cpp -o test
+        command: "./test"
+        input: |-
+          y
+          Hello world
+          z
+        expected-output: 435-5696
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH05PE04 Test 2
+      id: ch05pe04-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH05PE04 Test 2
+        setup-command: g++ CH05PE04.cpp -o test
+        command: "./test"
+        input: |-
+          Y
+          Now What
+          z
+        expected-output: 669-9428
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        CH05PE04-TEST-1_RESULTS: "${{steps.ch05pe04-test-1.outputs.result}}"
+        CH05PE04-TEST-2_RESULTS: "${{steps.ch05pe04-test-2.outputs.result}}"
+      with:
+        runners: ch05pe04-test-1,ch05pe04-test-2
