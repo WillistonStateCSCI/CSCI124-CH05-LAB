@@ -43,10 +43,58 @@ jobs:
         comparison-method: contains
         timeout: 10
         max-score: 2
+    - name: CH05PE20 Test 1
+      id: ch05pe20-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH05PE20 Test 1
+        setup-command: g++ CH05PE20.cpp -o test
+        command: "./test"
+        input: |-
+          1000
+          7.2
+          25
+        expected-output: It will take 46 months to repay the loan.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH05PE20 Test 2
+      id: ch05pe20-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH05PE20 Test 2
+        setup-command: g++ CH05PE20.cpp -o test
+        command: "./test"
+        input: |-
+          1000
+          7.2
+          10
+        expected-output: It will take 154 months to repay the loan.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH05PE20 Test 3
+      id: ch05pe20-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH05PE20 Test 3
+        setup-command: g++ CH05PE20.cpp -o test
+        command: "./test"
+        input: |-
+          1000
+          7.2
+          5
+        expected-output: Monthly payment is too low. The loan cannot be repaid.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
         CH05PE04-TEST-1_RESULTS: "${{steps.ch05pe04-test-1.outputs.result}}"
         CH05PE04-TEST-2_RESULTS: "${{steps.ch05pe04-test-2.outputs.result}}"
+        CH05PE20-TEST-1_RESULTS: "${{steps.ch05pe20-test-1.outputs.result}}"
+        CH05PE20-TEST-2_RESULTS: "${{steps.ch05pe20-test-2.outputs.result}}"
+        CH05PE20-TEST-3_RESULTS: "${{steps.ch05pe20-test-3.outputs.result}}"
       with:
-        runners: ch05pe04-test-1,ch05pe04-test-2
+        runners: ch05pe04-test-1,ch05pe04-test-2,ch05pe20-test-1,ch05pe20-test-2,ch05pe20-test-3
