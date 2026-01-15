@@ -1,4 +1,4 @@
-# CSCI124-CH05-DATABASE
+# CSCI124-CH05-LAB
 Programming Exercises From C++ Programming: From Problem Analysis to Program Design by DS Malik  
 ## CH05PE04 Instructions  
 To make telephone numbers easier to remember, some companies use letters to show their telephone number. For example, using letters, the telephone number **438-5626** can be shown as **GET LOAN**. 
